@@ -323,3 +323,93 @@ if (!file.exists(hcr_path)) {
     )
 }
 ```
+
+## Stock Structure {#stock-structure}
+
+### Eastern Bering Sea pollock: confirmed in 2015
+
+James Ianelli and Steven J. Barbeaux's
+[stock-structure evaluation](https://apps-afsc.fisheries.noaa.gov/REFM/Docs/2015/EBSpollock_Stock_Structure.pdf)
+was presented at the September 2015 BSAI Groundfish Plan Team and is linked as
+Appendix 1.1 in the [2015 SAFE chapter](https://apps-afsc.fisheries.noaa.gov/REFM/Docs/2015/EBSpollock.pdf#page=99).
+The [Plan Team minutes](https://meetings.npfmc.org/CommentReview/DownloadFile?p=50d6c36a-bab3-4067-ad02-9bc0b2a8224c.pdf&fileName=C2_1.%20GFPT%20September%202015%20report.pdf#page=17)
+and [October SSC report](https://meetings.npfmc.org/CommentReview/DownloadFile?p=487c1a03-ad2a-434d-a5b9-318ed86c818b.pdf&fileName=SSC%20Report%201015%20Final.pdf#page=15)
+document a finding of **little or no concern** for the stock as evaluated.
+The review did not cover Bogoslof as its own stock. The lead authors' names
+above are from the evaluation itself, not the full SAFE chapter's byline.
+
+### Evidence by stock and review
+
+This is a starting inventory, not a count of assessments or a statement of
+current stock status. It responds to the
+[December 2026 draft SSC report](https://meetings.npfmc.org/CommentReview/DownloadFile?p=bbd49e55-7c57-4a57-a1cf-cc0679420e90.pdf&fileName=SSC%20Report%20December%202026%20DRAFT.pdf#page=21),
+which supports a central inventory of completed work. The search combined
+the [NPFMC document index](https://meetings.npfmc.org/DocumentSearch/Search?SearchText=Stock+Structure),
+Plan Team and SSC records, and targeted SAFE appendix checks. The year is the
+year of the evaluation or review described, not an upload date.
+
+Standalone evaluations, assessment appendices, and documented reviews are
+included. Later spatial follow-up and requests are labeled separately: a
+request, general stock-structure discussion, or risk-table score does not
+establish completion of a template. Reports and their review records are
+linked on the same row where available. The
+[September 2018 GOA Plan Team minutes](https://meetings.npfmc.org/CommentReview/DownloadFile?p=18dd5a0d-acd5-4654-87d1-7711046c9e24.pdf&fileName=C2%20item%201%20September%20Groundfish%20Plan%20Team%20Report.pdf#page=46)
+also list planned templates for Pacific cod, flathead sole, northern rockfish,
+rex sole, demersal shelf rockfish, and sculpins. That list establishes requests,
+not completion.
+
+[Download the evidence register (CSV)](outputs/safe_stock_structure_evidence.csv)
+
+```{r stock-structure-register}
+#| echo: false
+stock_structure <- readr::read_csv(
+  "outputs/safe_stock_structure_evidence.csv",
+  col_types = readr::cols(year = readr::col_integer(), .default = readr::col_character())
+)
+stopifnot(
+  !anyDuplicated(stock_structure[c("year", "area", "stock", "evidence_type")]),
+  all(startsWith(stock_structure$evidence_url, "https://"))
+)
+source_link <- function(label, url) {
+  label <- dplyr::coalesce(label, "")
+  url <- dplyr::coalesce(url, "")
+  ifelse(nzchar(url), paste0("[", label, "](", url, ")"), "")
+}
+source_cols <- function(x) {
+  x |>
+    mutate(
+      Evidence = source_link(evidence_label, evidence_url),
+      Review = source_link(review_label, review_url)
+    )
+}
+stock_cases <- stock_structure |>
+  filter(evidence_type != "Historical inventory") |>
+  arrange(desc(year), area, stock) |>
+  source_cols() |>
+  select(Year = year, Area = area, Stock = stock, Record = evidence_type,
+         Scope = historical_outcome_or_scope, Evidence, Review)
+knitr::kable(stock_cases, caption = "Stock-structure documents and review records")
+```
+
+### Historical baseline: November 2014 Joint Plan Team inventory
+
+The [December 2015 working-group report](https://meetings.npfmc.org/CommentReview/DownloadFile?p=43ddcc3b-3bf7-42ee-9ebe-cadb62b3cb9c.pdf&fileName=C2%20Stock%20Structure%20Spatial%20Wkgp%20Rpt.pdf#page=6)
+reproduces the Joint Plan Team's November 2014 list of 19 completed templates and
+the concern levels recorded at that time. The 2014 date below refers to the
+inventory, not necessarily when each analysis was performed. Some stocks appear
+in both tables because a primary analysis or a later review was also found.
+
+The historical ratings are not proof of biological separation or its absence.
+The Teams noted that some records rated little concern because evidence was
+limited. The [October 2020 SSC report](https://meetings.npfmc.org/CommentReview/DownloadFile?p=e2b1ff6f-3b1f-4be2-a02b-9bbb9b713719.pdf&fileName=SSC%20REPORT%20October%202020.pdf#page=26)
+later asked whether insufficient evidence should be distinguished explicitly
+from an affirmative low-concern finding.
+
+```{r stock-structure-historical}
+#| echo: false
+historic <- stock_structure |>
+  filter(evidence_type == "Historical inventory") |>
+  select(FMP = area, Stock = stock, `Lead listed` = lead,
+         `2014 record` = historical_outcome_or_scope)
+knitr::kable(historic, caption = "Completed templates as recorded in November 2014")
+```

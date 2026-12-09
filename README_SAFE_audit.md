@@ -63,3 +63,11 @@ The Quarto document also expects:
 
 - gt
 - scales
+
+## Stock-structure evidence
+
+`outputs/safe_stock_structure_evidence.csv` is a curated source register used by
+the Stock Structure section. It keeps original evaluations, documented reviews,
+historical inventory entries, and requests separate. A row is a source record,
+not an additional SAFE assessment. Update it from primary records and retain
+links to both the document and the review when available.
