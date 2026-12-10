@@ -431,6 +431,8 @@ demersal shelf rockfish, and sculpins; those requests alone do not establish
 completion. The 2015 joint Other Rockfish/DSR evaluation documents earlier
 work with a narrower DSR scope.
 
+**GOA skates: historical template and update request.** The [October 2026 final SSC report, PDF p. 38](https://meetings.npfmc.org/CommentReview/DownloadFile?fileName=SSC+Report+October+2026+FINAL.pdf&p=aebf56d3-508c-4e30-aae7-dde6fb9cad02.pdf#page=38) both requests an updated template and says in its BRD discussion that a template had not been developed. The [2014 SAFE Appendix B](https://apps-afsc.fisheries.noaa.gov/REFM/Docs/2014/GOAskate.pdf#page=49) covers big and longnose skates, the species discussed for BRD flexibility, rather than the full Other Skates complex. The register retains the 2014 evaluation; completion of a 2026 update was not verified.
+
 [Download the evidence register (CSV)](outputs/safe_stock_structure_evidence.csv)
 
 ```{r stock-structure-register}
