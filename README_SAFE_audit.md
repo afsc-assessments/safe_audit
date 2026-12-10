@@ -71,3 +71,28 @@ the Stock Structure section. It keeps original evaluations, documented reviews,
 historical inventory entries, and requests separate. A row is a source record,
 not an additional SAFE assessment. Update it from primary records and retain
 links to both the document and the review when available.
+
+## 2026 Council chapter crosswalk
+
+`outputs/safe_2026_council_links.csv` is a reviewed snapshot of
+[Council meeting 7163](https://meetings.npfmc.org/Meeting/Details/7163).
+Each agenda posting retains its original label, direct attachment URL,
+attachment ID, region and product. The two postings for Alaska-wide sablefish
+are kept in the crosswalk and deduplicated by attachment ID in the combined
+catalog. Stock-chapter counts exclude introductions and supporting products;
+catch reports and harvest projections are tagged explicitly. The Ianelli
+byline column records verified appearances on these documents; contributions
+to the introductions are separate.
+
+To refresh the derived outputs for this crosswalk without re-crawling the
+historical archive:
+
+```r
+source("npfmcSAFE.R")
+safe_catalog <- readr::read_csv("outputs/safe_catalog.csv", show_col_types = FALSE)
+write_safe_outputs(add_safe_2026_council(safe_catalog), "outputs")
+```
+
+When refreshing the snapshot, reconcile every attachment against the agenda
+and confirm product categories against the files. After rendering, publish
+both `safe_audit.html` and its identical `index.html` entry point.

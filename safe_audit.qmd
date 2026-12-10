@@ -24,7 +24,7 @@ library(scales)
 
 This document builds a combined catalog from:
 
-- the NPFMC SAFE reports page
+- the NPFMC SAFE reports page and the Council’s 2026 final groundfish chapters page
 - the NOAA Fisheries North Pacific groundfish historical archive page (1998–2012)
 - the NOAA Fisheries North Pacific groundfish assessment index
 - the linked NOAA annual groundfish pages
@@ -44,7 +44,8 @@ It is designed to audit naming consistency, link structure, and year anomalies, 
 catalog_path <- file.path("outputs", "safe_catalog.csv")
 
 if (file.exists(catalog_path)) {
-  safe_catalog <- readr::read_csv(catalog_path, show_col_types = FALSE)
+  safe_catalog <- readr::read_csv(catalog_path, show_col_types = FALSE) |>
+    add_safe_2026_council()
 } else {
   safe_catalog <- build_safe_catalog(crawl_noaa = TRUE, quietly = TRUE)
   write_safe_outputs(safe_catalog, out_dir = "outputs")
@@ -55,12 +56,12 @@ safe_summaries <- summarise_safe_catalog(safe_catalog)
 
 ## Headline counts
 
-These summary counts show the current size of the catalog, how many links were flagged as unusual, and how much temporal and stock coverage the combined crawl currently reaches.
+These counts describe catalog records, which can include different links or editions of the same report. On the 2026 Council page, repeated postings of the same attachment count once in the catalog.
 
 ```{r}
 headline <- tibble::tibble(
   metric = c(
-    "Total unique linked documents",
+    "Total catalog records",
     "Anomalous links flagged",
     "Distinct stocks inferred",
     "Distinct effective years inferred"
@@ -96,6 +97,66 @@ plot_stock_coverage(safe_catalog, n = Inf, fmp_filter = "BSAI")
 
 ```{r}
 plot_stock_coverage(safe_catalog, n = Inf, fmp_filter = "GOA")
+```
+
+## 2026 Council SAFE chapters {#council-2026-safe-chapters}
+
+[Council final SAFE chapters and resources](https://meetings.npfmc.org/Meeting/Details/7163) · [Download the chapter and resource crosswalk (CSV)](outputs/safe_2026_council_links.csv) · [Download the full audit catalog (CSV)](outputs/safe_catalog.csv)
+
+Each numbered single-stock or complex chapter counts as a document, including harvest projections and catch-only reports. The two regional lists both link to the same Alaska-wide sablefish assessment, so the combined count includes it once. The GOA rock sole document is a separately posted companion to the shallow-water flatfish chapter, not another management complex. Introductions, the skate stock-structure evaluation, ESPs, multispecies assessments, and other supporting products are linked separately from the stock-chapter count. The February 2026 GOA cod assessment and ESP on the older library page are distinct editions and remain in the wider audit.
+
+```{r}
+#| echo: false
+council_2026 <- read_safe_2026_council()
+council_unique <- distinct(council_2026, attachment_id, .keep_all = TRUE)
+stopifnot(
+  setequal(council_unique$url, filter(safe_catalog, page_url == NPFMC_SAFE_2026_URL)$url),
+  sum(safe_catalog$page_url == NPFMC_SAFE_2026_URL, na.rm = TRUE) == nrow(council_unique)
+)
+
+council_count <- function(data, label) {
+  tibble::tibble(
+    List = label,
+    `Stock chapters` = sum(data$stock_chapter),
+    `Catch-only (in chapters)` = sum(data$product == "Catch report"),
+    `Other documents` = sum(!data$stock_chapter),
+    `All documents` = nrow(data)
+  )
+}
+bind_rows(
+  council_count(filter(council_2026, posted_under == "BSAI chapters"), "BSAI chapter list"),
+  council_count(filter(council_2026, posted_under == "GOA chapters"), "GOA chapter list"),
+  council_count(filter(council_2026, !grepl(" chapters$", posted_under)), "Other agenda sections"),
+  council_count(council_unique, "Combined (unique attachments)")
+) |> knitr::kable()
+```
+
+Of the `r sum(council_unique$stock_chapter)` unique stock chapters, `r sum(council_unique$product == "Assessment")` are full or update assessments, `r sum(council_unique$product == "Harvest projection")` are harvest projection reports, one is a carry-forward assessment (Bogoslof pollock), and `r sum(council_unique$product == "Catch report")` are catch-only reports.
+
+James Ianelli is named on the bylines of **`r sum(council_unique$stock_chapter & !is.na(council_unique$ianelli_byline))` stock chapters** and, separately, the EBS multispecies assessment. This is a count of documents, not of new model fits.
+
+### Stock chapter links
+
+```{r}
+#| echo: false
+council_table <- function(data) {
+  data |>
+    transmute(
+      List = posted_under,
+      Document = sprintf("[%s](%s)", label, url),
+      Product = product
+    ) |>
+    knitr::kable()
+}
+
+council_2026 |> filter(stock_chapter) |> council_table()
+```
+
+### Other linked SAFE products
+
+```{r}
+#| echo: false
+council_2026 |> filter(!stock_chapter) |> council_table()
 ```
 
 ## Resolved NOAA terminal links

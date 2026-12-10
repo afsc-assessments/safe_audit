@@ -70,6 +70,8 @@ Groundfish SAFEs,other,Halibut discard mortality rates,NA,5
 Crab SAFEs,crab,Pribilof Islands red king crab,NA,4
 Groundfish SAFEs,groundfish,Forage fish,BSAI/GOA,4
 Groundfish SAFEs,groundfish,Northern rockfish,GOA,4
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Pacific cod,BSAI,3
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Pollock,BSAI,3
 Cook Inlet Salmon SAFEs,salmon,Cook Inlet salmon,Cook Inlet,3
 Crab SAFEs,crab,Saint Matthew Island blue king crab,NA,3
 Groundfish SAFEs,groundfish,Alaska plaice,BSAI,3
@@ -82,6 +84,10 @@ Groundfish SAFEs,groundfish,Pacific ocean perch,GOA,3
 Groundfish SAFEs,groundfish,Shortraker rockfish,BSAI,3
 Groundfish SAFEs,groundfish,Shortraker rockfish,GOA,3
 Groundfish SAFEs,groundfish,Skates,GOA,3
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Arrowtooth flounder,GOA,2
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Pacific cod,GOA,2
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Pollock,GOA,2
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Sablefish,BSAI/GOA,2
 Crab SAFEs,crab,Eastern Bering Sea snow crab,NA,2
 Crab SAFEs,crab,Pribilof Islands golden king crab,NA,2
 Groundfish SAFEs,groundfish,Rex sole,GOA,2
@@ -126,6 +132,42 @@ Groundfish SAFEs,groundfish,Sharks,BSAI,2
 2025 Groundfish SAFEs,groundfish,Thornyheads,GOA,1
 2025 Groundfish SAFEs,groundfish,Yellowfin sole,BSAI,1
 2025 Groundfish SAFEs,other,Halibut discard mortality rates,NA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Alaska plaice,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Alaska skate,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Arrowtooth flounder,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Atka mackerel,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Atka mackerel,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Deep-water flatfish,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Demersal shelf rockfish,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Dusky rockfish,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Flathead sole,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Flathead sole,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Forage fish,Alaska-wide,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Greenland turbot,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Kamchatka flounder,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Northern rock sole,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Northern rockfish,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Northern rockfish,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Northern/southern rock sole,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Octopus,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Octopus,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Other flatfish,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Other rockfish,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Other rockfish,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Pacific ocean perch,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Pacific ocean perch,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Rex sole,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Rougheye/blackspotted complex,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Rougheye/blackspotted complex,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Shallow-water flatfish,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Sharks,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Sharks,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Shortraker rockfish,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Shortraker rockfish,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Skates,BSAI,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Skates,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Thornyheads,GOA,1
+2026 Groundfish SAFEs (Council final chapters page),groundfish,Yellowfin sole,BSAI,1
 Crab SAFEs,crab,Aleutian Islands golden king crab,BSAI,1
 Crab SAFEs,crab,Tanner crab,NA,1
 Crab SAFEs,crab,West Aleutian Islands red king crab,BSAI,1

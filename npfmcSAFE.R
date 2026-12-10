@@ -23,6 +23,7 @@ suppressPackageStartupMessages({
 })
 
 NPFMC_SAFE_URL <- "https://www.npfmc.org/library/safe-reports/"
+NPFMC_SAFE_2026_URL <- "https://meetings.npfmc.org/Meeting/Details/7163"
 NOAA_GROUNDFISH_INDEX_URL <- "https://www.fisheries.noaa.gov/alaska/population-assessments/north-pacific-groundfish-stock-assessments-and-fishery-evaluation"
 REFM_HISTORIC_URL <- "https://apps-afsc.fisheries.noaa.gov/REFM/stocks/Historic_Assess.htm"
 REFM_YEAR_PAGE_TEMPLATE <- "https://apps-afsc.fisheries.noaa.gov/REFM/stocks/%d_assessments.htm"
@@ -872,13 +873,72 @@ resolve_noaa_documents <- function(records, quietly = FALSE) {
     distinct(url, label, .keep_all = TRUE)
 }
 
+
+# Reviewed snapshot of the Council's 2026 final SAFE landing page. Retain all
+# postings in the crosswalk and count one document per Council attachment ID.
+read_safe_2026_council <- function(path = "outputs/safe_2026_council_links.csv") {
+  links <- read_csv(path, show_col_types = FALSE)
+  stopifnot(
+    !anyNA(links[c("posted_under", "url", "attachment_id", "product", "stock_chapter")]),
+    !anyDuplicated(links[c("posted_under", "attachment_id")]),
+    all(startsWith(links$url, "https://meetings.npfmc.org/CommentReview/DownloadFile?")),
+    all(str_match(links$url, "[?&]p=([^&]+)")[, 2] == links$attachment_id)
+  )
+  links
+}
+
+add_safe_2026_council <- function(df, links = read_safe_2026_council()) {
+  attachment_ids <- str_match(df$url, "[?&]p=([^&]+)")[, 2]
+  links <- distinct(links, attachment_id, .keep_all = TRUE)
+  stock <- map2_chr(links$label, links$filename, ~ infer_stock(.x, .y)$stock[[1]])
+  stock[links$product %in% c("Introduction", "Multispecies assessment",
+                            "Economic SAFE", "Ecosystem status report")] <- NA_character_
+  stock[links$label == "4. GOA Rock Sole"] <- "Northern/southern rock sole"
+  stock[links$label == "5. GOA Deepwater Flatfish"] <- "Deep-water flatfish"
+  stock[links$product == "Stock structure evaluation"] <- "Alaska skate"
+  stock[links$product == "Forage report"] <- "Forage fish"
+
+  council <- links %>%
+    transmute(
+      source = "NPFMC",
+      section = "2026 Groundfish SAFEs (Council final chapters page)",
+      page_url = NPFMC_SAFE_2026_URL,
+      parent_page = NPFMC_SAFE_2026_URL,
+      label, url, filename,
+      source_year_dir = NA_integer_,
+      true_year = 2026L,
+      area = case_when(
+        region %in% c("AI", "EBS", "Bogoslof") ~ "BSAI",
+        TRUE ~ region
+      ),
+      stock_group = "groundfish",
+      stock = .env$stock,
+      product_type = case_when(
+        product == "Ecosystem and socioeconomic profile" ~ "ESP",
+        product == "Ecosystem status report" ~ "ESR",
+        product == "Introduction" ~ "introduction",
+        product == "Economic SAFE" ~ "economic",
+        TRUE ~ "document"
+      ),
+      document_role = str_replace_all(str_to_lower(product), " ", "_"),
+      col_header = if_else(region == "BSAI/GOA", "BSAI and GOA", posted_under),
+      row_text = council_label,
+      is_anomalous = FALSE,
+      anomaly_flags = ""
+    )
+
+  historical <- df[!(df$source == "NPFMC" & attachment_ids %in% links$attachment_id), ] %>%
+    mutate(anomaly_flags = coalesce(anomaly_flags, ""))
+  bind_rows(council, historical)
+}
+
 build_safe_catalog <- function(crawl_noaa = TRUE,
                                noaa_years = NULL,
                                quietly = FALSE) {
   npfmc <- scrape_npfmc_safe()
 
   if (!crawl_noaa) {
-    return(npfmc %>% arrange(desc(true_year), stock, label))
+    return(add_safe_2026_council(npfmc))
   }
 
   noaa_index <- scrape_noaa_groundfish_index()
@@ -903,7 +963,7 @@ build_safe_catalog <- function(crawl_noaa = TRUE,
       ))
     ) %>%
     distinct(source, url, label, .keep_all = TRUE) %>%
-    arrange(desc(true_year), source, stock, label)
+    add_safe_2026_council()
 }
 
 summarise_safe_catalog <- function(df) {
